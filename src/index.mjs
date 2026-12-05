@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
- *	@Filename: src/index.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: src/index.mjs
  *	@Date: 2025-07-19T20:03:08-07:00 (1752980588)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -19,11 +19,11 @@
  * Scans files for unsupported JS features and generates polyfill file or content.
  */
 
-const fg = require("fast-glob");
-const espree = require("espree");
-const fs = require("fs");
-const { walkAST } = require("./lib/ast");
-const { fetchPolyfillCode } = require("./lib/polyfillSources");
+import fg from "fast-glob";
+import * as espree from "espree";
+import fs from "node:fs";
+import { walkAST } from "./lib/ast.mjs";
+import { fetchPolyfillCode } from "./lib/polyfillSources.mjs";
 
 /**
  * @typedef {Object} PolyfillMeOptions
@@ -36,8 +36,7 @@ const { fetchPolyfillCode } = require("./lib/polyfillSources");
  * @property {string|function} [source] - Polyfill source ('core-js', 'polyfill.io', or custom function).
  */
 
-const path = require("path");
-const mdnEs = JSON.parse(require("fs").readFileSync(path.join(__dirname, "data/mdn/mdn.es.json"), "utf8"));
+const mdnEs = JSON.parse(fs.readFileSync(new URL("./data/mdn/mdn.es.json", import.meta.url), "utf8"));
 
 /**
  * Scans files for unsupported JS features and generates polyfill file or content.
@@ -47,7 +46,7 @@ const mdnEs = JSON.parse(require("fs").readFileSync(path.join(__dirname, "data/m
  *   - shams: Features for which only partial/incomplete polyfills exist (e.g., not spec-compliant)
  *   - notFound: Features detected in code for which no polyfill was found at all
  */
-async function polyfillme(options) {
+export default async function polyfillme(options) {
 	// Validate input
 	if (!options || typeof options !== "object") {
 		throw new Error("Options object is required.");
@@ -216,5 +215,3 @@ async function polyfillme(options) {
 		notFound // see above
 	};
 }
-
-module.exports = polyfillme;

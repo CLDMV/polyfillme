@@ -1,63 +1,25 @@
 #!/usr/bin/env node
 /**
  *
- *	@Project: polyfillme
+ *	@Project: @cldmv/polyfillme
  *	@Filename: cli.js
  *	@Date: 2025-07-19T20:03:08-07:00 (1752980588)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T22:00:00-08:00 (1796450400)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
 /**
- * CLI for polyfillme module
+ * @fileoverview `node cli.js` entry. The CLI itself is src/bin/polyfillme.mjs (dist/bin/polyfillme.mjs once
+ * built); this file only hands over to it, so there is one copy of the code. A checkout that has not been built
+ * runs the source instead.
  */
-const path = require("path");
-const polyfillme = require("./src/index");
-const yargs = require("yargs/yargs");
-const { hideBin } = require("yargs/helpers");
+import { existsSync } from "node:fs";
 
-const argv = yargs(hideBin(process.argv))
-	.option("ecmaVersion", { type: "string", demandOption: true, describe: "Target ES/ECMA version (e.g., es3, es2018)" })
-	.option("files", { type: "array", demandOption: true, describe: "File globs to scan" })
-	.option("includedPolyfills", { type: "array", default: [], describe: "Already included polyfills" })
-	.option("additionalPolyfills", { type: "array", default: [], describe: "Additional polyfills to include" })
-	.option("source", { type: "string", default: "core-js", describe: "Polyfill source (core-js, polyfill.io)" })
-	.option("filePath", { type: "string", describe: "Output file path for polyfills" })
-	.help().argv;
-
-(async () => {
-	try {
-		const result = await polyfillme({
-			ecmaVersion: argv.ecmaVersion,
-			files: argv.files,
-			includedPolyfills: argv.includedPolyfills,
-			additionalPolyfills: argv.additionalPolyfills,
-			source: argv.source,
-			writeToFile: !!argv.filePath,
-			filePath: argv.filePath
-		});
-
-		// Output shim/sham and not-found info from main module
-		if (result.notFound && result.notFound.length) {
-			console.log("Warning: The following features were not found in core-js:", result.notFound);
-		}
-		if (result.shams && result.shams.length) {
-			console.log("Note: The following features are shams (not true shims):", result.shams);
-		}
-
-		if (argv.filePath) {
-			console.log(`Polyfill output written to ${path.resolve(argv.filePath)}`);
-		} else {
-			console.log(result.content);
-		}
-	} catch (err) {
-		console.error("Error:", err.message);
-		process.exit(1);
-	}
-})();
+const built = new URL("./dist/bin/polyfillme.mjs", import.meta.url);
+await import(existsSync(built) ? built.href : new URL("./src/bin/polyfillme.mjs", import.meta.url).href);

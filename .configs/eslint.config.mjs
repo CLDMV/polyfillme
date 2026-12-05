@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
+ *	@Project: @cldmv/polyfillme
  *	@Filename: .configs/eslint.config.mjs
  *	@Date: 2026-08-09T23:29:04-07:00 (1786343344)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:31-08:00 (1796445331)
+ *	@Last modified time: 2026-12-04T21:13:56-08:00 (1796447636)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -35,6 +35,8 @@ export default defineConfig([
 			"coverage/**",
 			// generated MDN feature data
 			"src/data/**",
+			// MDN generator scripts (dev tooling)
+			"scripts/data/**",
 			// intentional-error scan fixture
 			"tests/testfile.js",
 			"*.min.js",
@@ -71,7 +73,7 @@ export default defineConfig([
 			]
 		}
 	},
-	{ files: ["**/*.js"], languageOptions: { sourceType: "commonjs" } },
+	{ files: ["**/*.cjs"], languageOptions: { sourceType: "commonjs" } },
 	{ files: ["**/*.{js,mjs,cjs}"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 	{
 		files: ["tests/**/*.test.vitest.mjs"],

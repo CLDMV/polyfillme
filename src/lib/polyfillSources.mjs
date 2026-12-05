@@ -1,19 +1,19 @@
 /**
  *
- *	@Project: polyfillme
- *	@Filename: src/lib/polyfillSources.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: src/lib/polyfillSources.mjs
  *	@Date: 2025-07-19T20:03:08-07:00 (1752980588)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
-const polyfillLibrary = require("polyfill-library");
+import polyfillLibrary from "polyfill-library";
 // Uses the global `fetch` (Node 18+; the package targets Node 22+ via CI). The
 // former `require("node-fetch")` was a dead dependency — not declared in
 // package.json and absent from the lockfile — so requiring this module threw
@@ -72,6 +72,4 @@ async function fetchPolyfillCode(features, source = "polyfill-library") {
 	return polyfillContent;
 }
 
-module.exports = {
-	fetchPolyfillCode
-};
+export { fetchPolyfillCode };
