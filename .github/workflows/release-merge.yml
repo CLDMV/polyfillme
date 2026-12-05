@@ -1,12 +1,12 @@
 #
-#	@Project: polyfillme
+#	@Project: @cldmv/polyfillme
 #	@Filename: .github/workflows/release-merge.yml
 #	@Date: 2026-09-27T23:53:33-07:00 (1790578413)
 #	@Author: Nate Corcoran <CLDMV>
 #	@Email: <Shinrai@users.noreply.github.com>
 #	-----
 #	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
-#	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+#	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
 #	-----
 #	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
 #
@@ -46,10 +46,15 @@
 # exactly this way). The list below covers the standard v4 template set by their
 # template `name:`s — names are matched literally (not by filename), so fix any
 # you renamed, and add any extra PR-triggered workflow your repo has. Listing a
-# workflow your repo doesn't have is harmless. `branches:` limits re-fires to
+# workflow your repo doesn't have is harmless, so keep the list verbatim: don't
+# prune entries for workflows your repo lacks (a later adoption would then
+# silently never re-fire this merge check). `branches:` limits re-fires to
 # runs on the integration branches, so feature-branch CI doesn't wake this up.
 #
 # Thin caller: all logic lives in the reusable, pinned at @v4.
+# The "📝 Release Changelog" check (CLDMV/.github#359) is a job inside the Next /
+# Hotfixes Release workflows listed below, so it needs no entry of its own.
+#
 # NOTE: pull_request_review / workflow_run events run the copy of this file on
 # the DEFAULT branch, so it takes effect once it ships to master with a release.
 name: 🚦 Release Merge (v4)
@@ -92,6 +97,10 @@ permissions:
 
 jobs:
     merge:
+        # Only a human approval can arm the merge. A bot's review (Copilot) or a
+        # comment/changes-requested review is skipped, as a Copilot review leaves
+        # a run held for maintainer approval. See CLDMV/.github#372.
+        if: ${{ github.event_name != 'pull_request_review' || (github.event.review.state == 'approved' && github.event.review.user.type != 'Bot') }}
         permissions:
             contents: write
             pull-requests: write

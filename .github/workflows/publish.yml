@@ -1,12 +1,12 @@
 #
-#	@Project: polyfillme
+#	@Project: @cldmv/polyfillme
 #	@Filename: .github/workflows/publish.yml
 #	@Date: 2026-05-20T00:00:00-07:00 (1779260400)
 #	@Author: Nate Corcoran <CLDMV>
 #	@Email: <Shinrai@users.noreply.github.com>
 #	-----
 #	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
-#	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+#	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
 #	-----
 #	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
 #
@@ -64,7 +64,7 @@ on:
                 required: false
                 default: true
             min_node_version:
-                description: "Minimum Node.js version for matrix testing (enables matrix when set; default: 22.22.0 — the floor vitest 5 actually runs on)"
+                description: "Minimum Node.js version for matrix testing (enables matrix when set; default: 22.22.0, the dev toolchain floor; keep it equal to package.json devEngines, not engines)"
                 type: string
                 required: false
                 default: "22.22.0"
@@ -98,7 +98,7 @@ jobs:
             id-token: write
         uses: CLDMV/.github/.github/workflows/workflow-publish.yml@v4
         with:
-            package_name: "polyfillme" # Required: replace with your NPM package name
+            package_name: "@cldmv/polyfillme" # Required: replace with your NPM package name
             debug: ${{ github.event.inputs.debug == 'true' }}
             dry_run: ${{ github.event.inputs.dry_run == 'true' }}
             node_version: ${{ github.event.inputs.node_version || 'lts/*' }}
@@ -108,6 +108,7 @@ jobs:
             publish_to_github_packages: ${{ github.event.inputs.publish_to_github_packages != 'false' }}
             publish_command: ""
             github_packages_publish_command: ""
+            # Dev toolchain floor (package.json devEngines), not the package runtime floor (engines).
             min_node_version: ${{ github.event.inputs.min_node_version || '22.22.0' }}
             max_node_major: ${{ github.event.inputs.max_node_major || '' }} # blank ⇒ inherit the CLDMV/.github reusable default
             test_command: "npm test" # Use defaults: NODE_ENV=development, NODE_OPTIONS=--conditions=development
@@ -116,6 +117,19 @@ jobs:
             # test_command: "NODE_ENV=test NODE_OPTIONS='--conditions=slothlet-dev' npm test"  # Override both
             test_environment: ${{ github.event.inputs.test_environment || 'development' }} # Alternative to setting in test_command
             build_command: "npm run build:ci"
+            # Optional build cache around the build-and-test and publish builds (expensive
+            # output such as a compiled wasm module or a downloaded toolchain). The paths
+            # must be gitignored. No paths = no cache. Use the same values as ci.yml.
+            # See docs/conventions/build-cache.md.
+            # build_cache_paths: |
+            #     .cache/toolchains
+            #     .cache/build
+            # build_cache_key_files: |
+            #     src/c/**
+            #     scripts/build-wasm.mjs
+            # Config/infra repo with no Node project: skip build-and-test and still cut the
+            # tag + GitHub Release. Pair with publish_to_npm: false and release_source_only: true.
+            # node_project: false # default true
             # --- Satellite packages (optional) ----------------------------------------
             # Publish extra packages carved from this build's output (e.g. locale JSON,
             # generated types) at the SAME version/commit as the core, each with its own
