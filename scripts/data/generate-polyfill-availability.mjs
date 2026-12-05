@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
- *	@Filename: src/data/scripts/generate-polyfill-availability.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: scripts/data/generate-polyfill-availability.mjs
  *	@Date: 2025-07-20T13:36:05-07:00 (1753043765)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -40,16 +40,19 @@ const DEBUG_FILTER = ["*Promise*"];
  * Script to annotate mdn.es.json with polyfill availability.
  * For each human-readable feature, checks polyfill-library for a polyfill.
  * If found, adds a `polyfill` key to the feature entry in mdn.es.json.
- * Usage: node src/data/scripts/generate-polyfill-availability.js
+ * Usage: node scripts/data/generate-polyfill-availability.mjs
  */
 
 process.env.NODE_ENV = "production";
-const fs = require("fs");
-const path = require("path");
-const polyfillLibrary = require("polyfill-library");
-const { hasRealCode } = require("./hasRealCode");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import polyfillLibrary from "polyfill-library";
+import { hasRealCode } from "./hasRealCode.mjs";
 
-const mdnPath = path.join(__dirname, "../mdn/mdn.json");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const mdnPath = path.join(__dirname, "../../src/data/mdn/mdn.json");
 const mdn = JSON.parse(fs.readFileSync(mdnPath, "utf8"));
 
 (async () => {

@@ -1,19 +1,24 @@
 /**
  *
- *	@Project: polyfillme
- *	@Filename: src/data/scripts/mdn-js-features-info.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: scripts/data/mdn-js-features-info.mjs
  *	@Date: 2025-07-20T03:32:53-07:00 (1753007573)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
-const bcd = require("@mdn/browser-compat-data");
+import bcd from "@mdn/browser-compat-data" with { type: "json" };
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const githubBaseURL = "https://github.com/mdn/browser-compat-data/blob/main/javascript/";
 
@@ -108,14 +113,12 @@ function scanFeatures(obj, pathArr = []) {
 	return result;
 }
 
-const fs = require("fs");
-const path = require("path");
 const allJsFeatures = scanFeatures(bcd.javascript);
 // Update allJsFeatures so 'human' is always an array
 for (const [feature, data] of Object.entries(allJsFeatures)) {
 	data.human = toHumanReadableFeature(feature, data);
 }
-const outPath = path.join(__dirname, "../mdn", "mdn.json");
+const outPath = path.join(__dirname, "../../src/data/mdn", "mdn.json");
 fs.writeFileSync(outPath, JSON.stringify(allJsFeatures, null, "\t"));
 
 // Build ES-version-keyed object
@@ -194,5 +197,5 @@ Object.keys(esKeyed)
 	.forEach((k) => {
 		sortedEsKeyed[k] = esKeyed[k];
 	});
-const esOutPath = path.join(__dirname, "../mdn", "mdn.es.json");
+const esOutPath = path.join(__dirname, "../../src/data/mdn", "mdn.es.json");
 fs.writeFileSync(esOutPath, JSON.stringify(sortedEsKeyed, null, "\t"));

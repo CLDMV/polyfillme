@@ -10,6 +10,7 @@ package-lock.json
 *.min.css
 # generated MDN feature data
 src/data/
+scripts/data/
 # intentional-error scan fixture
 tests/testfile.js
 

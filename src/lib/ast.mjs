@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
- *	@Filename: src/lib/ast.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: src/lib/ast.mjs
  *	@Date: 2025-07-20T13:36:05-07:00 (1753043765)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -123,6 +123,4 @@ function walkAST(ast, features) {
 	}
 }
 
-module.exports = {
-	walkAST
-};
+export { walkAST };

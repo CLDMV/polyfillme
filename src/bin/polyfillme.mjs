@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  *
- *	@Project: polyfillme
- *	@Filename: cli.js
+ *	@Project: @cldmv/polyfillme
+ *	@Filename: src/bin/polyfillme.mjs
  *	@Date: 2025-07-19T20:03:08-07:00 (1752980588)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-04T21:13:57-08:00 (1796447637)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -17,10 +17,10 @@
 /**
  * CLI for polyfillme module
  */
-const path = require("path");
-const polyfillme = require("./src/index");
-const yargs = require("yargs/yargs");
-const { hideBin } = require("yargs/helpers");
+import path from "node:path";
+import yargs from "yargs/yargs";
+import { hideBin } from "yargs/helpers";
+import polyfillme from "../index.mjs";
 
 const argv = yargs(hideBin(process.argv))
 	.option("ecmaVersion", { type: "string", demandOption: true, describe: "Target ES/ECMA version (e.g., es3, es2018)" })

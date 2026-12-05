@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
+ *	@Project: @cldmv/polyfillme
  *	@Filename: tests/index.test.vitest.mjs
  *	@Date: 2026-08-02T23:53:31-07:00 (1785740011)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:33-08:00 (1796445333)
+ *	@Last modified time: 2026-12-04T21:13:58-08:00 (1796447638)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import polyfillme from "../src/index.js";
+import polyfillme from "../src/index.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
