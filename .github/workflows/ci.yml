@@ -224,7 +224,7 @@ jobs:
         if: needs.status-owner.outputs.owns == 'true'
         uses: CLDMV/.github/.github/workflows/workflow-ci.yml@v4
         with:
-            package_name: "polyfillme" # Required: replace with your NPM package name
+            package_name: "@cldmv/polyfillme" # Required: replace with your NPM package name
             # Globs that should NOT trigger the heavy CI matrix. When every changed
             # file matches one of these, `docs_only=true` flows out of the reusable
             # and `required-check` below posts a green Required PR Check without

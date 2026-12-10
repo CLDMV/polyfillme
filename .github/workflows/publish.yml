@@ -98,7 +98,7 @@ jobs:
             id-token: write
         uses: CLDMV/.github/.github/workflows/workflow-publish.yml@v4
         with:
-            package_name: "polyfillme" # Required: replace with your NPM package name
+            package_name: "@cldmv/polyfillme" # Required: replace with your NPM package name
             debug: ${{ github.event.inputs.debug == 'true' }}
             dry_run: ${{ github.event.inputs.dry_run == 'true' }}
             node_version: ${{ github.event.inputs.node_version || 'lts/*' }}
