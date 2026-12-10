@@ -44,7 +44,7 @@ jobs:
             tag: ${{ github.event.release.tag_name }}
             # CUSTOMIZE: these MUST match your publish.yml so the re-packed
             # tarballs are byte-identical to what was published.
-            package_name: "polyfillme"
+            package_name: "@cldmv/polyfillme"
             node_version: "lts/*"
             # Satellite packages (same value as publish.yml's extra_packages);
             # empty disables. See docs/conventions/satellite-packages.md.
