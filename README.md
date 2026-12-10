@@ -16,8 +16,10 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ### Latest: v1.0.10 (December 2026)
 
-- **Node.js floor declared** — `package.json` now sets `engines.node` to `^20.19.0 || ^22.13.0 || >=24`, the range the bundled `espree` 11 parser already required, so an unsupported runtime gets an install-time warning. Development moves to a Node.js 22.22.0 floor through `devEngines` (#89).
-- **Dev tooling and CI** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0, `@cldmv/vitest-runner` 1.11.7 and `vitest` 5.1.2, re-stamped file headers, the release-notes companion workflow, a `ci.yml` sync, `mark-implemented-dev` and a `cla.yml` sync. No runtime code changed (#88, #92, #93, #95, #99, #100, #101).
+- **First npm publish, as `@cldmv/polyfillme`** — earlier versions were GitHub releases only. Install with `npm install @cldmv/polyfillme`. The package name changes from `polyfillme`, so update `require` and `import` paths (#102).
+- **The CLI works** — `yargs` is now a dependency and a `polyfillme` bin is added; a `files` list limits the published package to `cli.js` and `src/` (#97).
+- **Node.js floor declared** — `engines.node` is `^20.19.0 || ^22.13.0 || >=24`, the range the bundled `espree` 11 parser already required; development moves to a Node.js 22.22.0 floor through `devEngines` (#89).
+- **Dev tooling and CI** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0, `@cldmv/vitest-runner` 1.11.7 and `vitest` 5.1.2, re-stamped file headers, the release-notes companion workflow, a `ci.yml` sync, `mark-implemented-dev`, a `cla.yml` sync and the v4.46.0 concurrency block. Detection and polyfill code unchanged (#88, #92, #93, #95, #99, #100, #101, #103).
 - [View full v1.0.10 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md)
 
 ### Recent Releases
