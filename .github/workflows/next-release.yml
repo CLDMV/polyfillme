@@ -51,7 +51,7 @@ jobs:
             pull-requests: write
         uses: CLDMV/.github/.github/workflows/workflow-next-release.yml@v4
         with:
-            package_name: "polyfillme"
+            package_name: "@cldmv/polyfillme"
             build_command: "echo '✓ no build step'"
         secrets:
             # Map your repo/org secrets to the expected names.
