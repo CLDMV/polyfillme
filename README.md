@@ -14,18 +14,20 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ## ✨ What's New
 
-### Latest: v1.0.9 (October 2026)
+### Latest: v1.0.10 (December 2026)
 
-- **Security update to a dev-only dependency** — `brace-expansion` 5.0.12 fixes a quadratic-time denial of service (GHSA-q2hr-2g5m-vwhr). It is reached only through the lint and test toolchain, so installed copies of polyfillme were not exposed (#64).
-- **Dev dependency updates** — `vitest` 5.0.3, `eslint` 10.12.0, `globals` 17.13.0, `@cldmv/vitest-runner` 1.5.3 and the jsonv packages. No runtime code changed; running the tests locally needs Node.js 22.12 or newer (#65, #66, #68, #70).
-- [View full v1.0.9 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md)
+- **First npm publish, as `@cldmv/polyfillme`** — earlier versions were GitHub releases only. Install with `npm install @cldmv/polyfillme`. The package name changes from `polyfillme`, so update `require` and `import` paths (#102).
+- **The CLI works** — `yargs` is now a dependency and a `polyfillme` bin is added; a `files` list limits the published package to `cli.js` and `src/` (#97).
+- **Node.js floor declared** — `engines.node` is `^20.19.0 || ^22.13.0 || >=24`, the range the bundled `espree` 11 parser already required; development moves to a Node.js 22.22.0 floor through `devEngines` (#89).
+- **Dev tooling and CI** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0, `@cldmv/vitest-runner` 1.11.7 and `vitest` 5.1.2, re-stamped file headers, the release-notes companion workflow, a `ci.yml` sync, `mark-implemented-dev`, a `cla.yml` sync and the v4.46.0 concurrency block. Detection and polyfill code unchanged (#88, #92, #93, #95, #99, #100, #101, #103).
+- [View full v1.0.10 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md)
 
 ### Recent Releases
 
+- **v1.0.9** (October 2026) — security update to a dev-only dependency (`brace-expansion`), dev dependency updates; no runtime change (#64, #65, #66, #68, #70) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md))
 - **v1.0.8** (October 2026) — relicensed under Apache-2.0, a changelog for every version, and header tooling on fix-headers 2.2.0; no runtime change (#56, #60, #61) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.8.md))
 - **v1.0.7** (October 2026) — CI: the in-repo PR mirror job runs instead of being skipped; dev-dependency updates; no runtime change (#54) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.7.md))
 - **v1.0.6** (October 2026) — uniform CLDMV file headers, workflows synced with the v4.29.2 templates, bundle-size reporting, and the test toolchain on Vitest 5; no runtime behavior change (#44, #45, #50) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.6.md))
-- **v1.0.5** (September 2026) — errors thrown for glob, read and parse failures now carry the original error as `cause`; CI matrix raised for Vitest 5 ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.5.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/polyfillme/tree/master/docs/changelog/) folder.**
 
