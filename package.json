@@ -1,6 +1,6 @@
 {
 	"name": "@cldmv/polyfillme",
-	"version": "1.0.10",
+	"version": "1.0.11",
 	"description": "Scan JS files for unsupported features and generate polyfill file.",
 	"main": "src/index.js",
 	"bin": {
@@ -42,7 +42,30 @@
 		"core-js",
 		"ast"
 	],
-	"author": "",
+	"author": {
+		"name": "Shinrai",
+		"company": "CLDMV",
+		"email": "git+npm@cldmv.net",
+		"url": "https://cldmv.net"
+	},
+	"contributors": [
+		{
+			"name": "CLDMV",
+			"url": "https://github.com/CLDMV"
+		}
+	],
+	"funding": {
+		"type": "github",
+		"url": "https://github.com/sponsors/shinrai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/CLDMV/polyfillme.git"
+	},
+	"bugs": {
+		"url": "https://github.com/CLDMV/polyfillme/issues"
+	},
+	"homepage": "https://github.com/CLDMV/polyfillme#readme",
 	"license": "Apache-2.0",
 	"publishConfig": {
 		"access": "public"
