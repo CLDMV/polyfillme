@@ -14,20 +14,17 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ## ✨ What's New
 
-### Latest: v1.0.10 (December 2026)
+### Latest: v1.0.11 (December 2026)
 
-- **First npm publish, as `@cldmv/polyfillme`** — earlier versions were GitHub releases only. Install with `npm install @cldmv/polyfillme`. The package name changes from `polyfillme`, so update `require` and `import` paths (#102).
-- **The CLI works** — `yargs` is now a dependency and a `polyfillme` bin is added; a `files` list limits the published package to `cli.js` and `src/` (#97).
-- **Node.js floor declared** — `engines.node` is `^20.19.0 || ^22.13.0 || >=24`, the range the bundled `espree` 11 parser already required; development moves to a Node.js 22.22.0 floor through `devEngines` (#89).
-- **Dev tooling and CI** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0, `@cldmv/vitest-runner` 1.11.7 and `vitest` 5.1.2, re-stamped file headers, the release-notes companion workflow, a `ci.yml` sync, `mark-implemented-dev`, a `cla.yml` sync and the v4.46.0 concurrency block. Detection and polyfill code unchanged (#88, #92, #93, #95, #99, #100, #101, #103).
-- [View full v1.0.10 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md)
+- **First npm publish** — v1.0.10 reached GitHub but not npm, because `package.json` had no `repository` field and npm's provenance check requires one. v1.0.11 adds the `repository`, `bugs`, `homepage`, `author`, `contributors` and `funding` metadata and is the first version published to npm as `@cldmv/polyfillme`. The code is the same as v1.0.10 ([#106](https://github.com/CLDMV/polyfillme/pull/106)).
+- [View full v1.0.11 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.11.md)
 
 ### Recent Releases
 
+- **v1.0.10** (December 2026) — package renamed to `@cldmv/polyfillme`, the CLI works (`yargs` dependency and `polyfillme` bin), `files` list, Node.js floor declared; detection and polyfill code unchanged; the npm publish did not complete, see v1.0.11 (#89, #97, #102) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md))
 - **v1.0.9** (October 2026) — security update to a dev-only dependency (`brace-expansion`), dev dependency updates; no runtime change (#64, #65, #66, #68, #70) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md))
 - **v1.0.8** (October 2026) — relicensed under Apache-2.0, a changelog for every version, and header tooling on fix-headers 2.2.0; no runtime change (#56, #60, #61) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.8.md))
 - **v1.0.7** (October 2026) — CI: the in-repo PR mirror job runs instead of being skipped; dev-dependency updates; no runtime change (#54) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.7.md))
-- **v1.0.6** (October 2026) — uniform CLDMV file headers, workflows synced with the v4.29.2 templates, bundle-size reporting, and the test toolchain on Vitest 5; no runtime behavior change (#44, #45, #50) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.6.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/polyfillme/tree/master/docs/changelog/) folder.**
 
