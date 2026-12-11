@@ -14,18 +14,20 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ## ✨ What's New
 
-### Latest: v1.0.9 (October 2026)
+### Latest: v1.0.10 (December 2026)
 
-- **Security update to a dev-only dependency** — `brace-expansion` 5.0.12 fixes a quadratic-time denial of service (GHSA-q2hr-2g5m-vwhr). It is reached only through the lint and test toolchain, so installed copies of polyfillme were not exposed (#64).
-- **Dev dependency updates** — `vitest` 5.0.3, `eslint` 10.12.0, `globals` 17.13.0, `@cldmv/vitest-runner` 1.5.3 and the jsonv packages. No runtime code changed; running the tests locally needs Node.js 22.12 or newer (#65, #66, #68, #70).
-- [View full v1.0.9 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md)
+- **First npm publish, as `@cldmv/polyfillme`** — earlier versions were GitHub releases only. Install with `npm install @cldmv/polyfillme`. The package name changes from `polyfillme`, so update `require` and `import` paths (#102).
+- **The CLI works** — `yargs` is now a dependency and a `polyfillme` bin is added; a `files` list limits the published package to `cli.js` and `src/` (#97).
+- **Node.js floor declared** — `engines.node` is `^20.19.0 || ^22.13.0 || >=24`, the range the bundled `espree` 11 parser already required; development moves to a Node.js 22.22.0 floor through `devEngines` (#89).
+- **Dev tooling and CI** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0, `@cldmv/vitest-runner` 1.11.7 and `vitest` 5.1.2, re-stamped file headers, the release-notes companion workflow, a `ci.yml` sync, `mark-implemented-dev`, a `cla.yml` sync and the v4.46.0 concurrency block. Detection and polyfill code unchanged (#88, #92, #93, #95, #99, #100, #101, #103).
+- [View full v1.0.10 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md)
 
 ### Recent Releases
 
+- **v1.0.9** (October 2026) — security update to a dev-only dependency (`brace-expansion`), dev dependency updates; no runtime change (#64, #65, #66, #68, #70) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md))
 - **v1.0.8** (October 2026) — relicensed under Apache-2.0, a changelog for every version, and header tooling on fix-headers 2.2.0; no runtime change (#56, #60, #61) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.8.md))
 - **v1.0.7** (October 2026) — CI: the in-repo PR mirror job runs instead of being skipped; dev-dependency updates; no runtime change (#54) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.7.md))
 - **v1.0.6** (October 2026) — uniform CLDMV file headers, workflows synced with the v4.29.2 templates, bundle-size reporting, and the test toolchain on Vitest 5; no runtime behavior change (#44, #45, #50) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.6.md))
-- **v1.0.5** (September 2026) — errors thrown for glob, read and parse failures now carry the original error as `cause`; CI matrix raised for Vitest 5 ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.5.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/polyfillme/tree/master/docs/changelog/) folder.**
 
@@ -45,28 +47,21 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ### Requirements
 
-- **Node.js `^20.19.0`, `^22.13.0` or `>=24`** — the range required by the bundled `espree` 11 parser.
-- polyfillme is a CommonJS package: load it with `require("polyfillme")`, or with `import polyfillme from "polyfillme"` from an ES module.
+- **Node.js `^20.19.0`, `^22.13.0` or `>=24`** — the range required by the bundled `espree` 11 parser. Development needs Node.js 22.22.0 or newer.
+- polyfillme is a CommonJS package: load it with `require("@cldmv/polyfillme")`, or with `import polyfillme from "@cldmv/polyfillme"` from an ES module.
 
 ### Install
 
 ```bash
-npm install polyfillme
+npm install @cldmv/polyfillme
 ```
-
-> [!NOTE]
-> polyfillme is not yet available on the npm registry. Until it is, install it from GitHub:
->
-> ```bash
-> npm install github:CLDMV/polyfillme
-> ```
 
 ---
 
 ## 🚀 Quick Start
 
 ```js
-const polyfillme = require("polyfillme");
+const polyfillme = require("@cldmv/polyfillme");
 
 polyfillme({
 	ecmaVersion: "es2018",
@@ -130,7 +125,7 @@ Issues and pull requests are welcome on [GitHub](https://github.com/CLDMV/polyfi
 
 ## 🔗 Links
 
-- **npm**: [polyfillme](https://www.npmjs.com/package/polyfillme)
+- **npm**: [@cldmv/polyfillme](https://www.npmjs.com/package/@cldmv/polyfillme)
 - **GitHub**: [CLDMV/polyfillme](https://github.com/CLDMV/polyfillme)
 - **Issues**: [GitHub Issues](https://github.com/CLDMV/polyfillme/issues)
 - **Changelog**: [docs/changelog/](https://github.com/CLDMV/polyfillme/tree/master/docs/changelog/)
@@ -143,32 +138,32 @@ Issues and pull requests are welcome on [GitHub](https://github.com/CLDMV/polyfi
 
 Apache-2.0 © Shinrai / CLDMV. See [LICENSE](https://github.com/CLDMV/polyfillme/blob/master/LICENSE) for the full text.
 
-[npm version]: https://img.shields.io/npm/v/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
-[npm_version_url]: https://www.npmjs.com/package/polyfillme
-[npm downloads]: https://img.shields.io/npm/dm/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
-[npm_downloads_url]: https://www.npmjs.com/package/polyfillme
+[npm version]: https://img.shields.io/npm/v/@cldmv/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
+[npm_version_url]: https://www.npmjs.com/package/@cldmv/polyfillme
+[npm downloads]: https://img.shields.io/npm/dm/@cldmv/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
+[npm_downloads_url]: https://www.npmjs.com/package/@cldmv/polyfillme
 [github downloads]: https://img.shields.io/github/downloads/CLDMV/polyfillme/total?style=for-the-badge&logo=github&logoColor=white&labelColor=181717
 [github_downloads_url]: https://github.com/CLDMV/polyfillme/releases
 [last commit]: https://img.shields.io/github/last-commit/CLDMV/polyfillme?style=for-the-badge&logo=github&logoColor=white&labelColor=181717
 [last_commit_url]: https://github.com/CLDMV/polyfillme/commits
-[npm last update]: https://img.shields.io/npm/last-update/polyfillme?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
-[npm_last_update_url]: https://www.npmjs.com/package/polyfillme
+[npm last update]: https://img.shields.io/npm/last-update/@cldmv/polyfillme?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
+[npm_last_update_url]: https://www.npmjs.com/package/@cldmv/polyfillme
 [coverage]: https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCLDMV%2Fpolyfillme%2Fbadges%2Fcoverage.json&style=for-the-badge&logo=vitest&logoColor=white
 [coverage_url]: https://github.com/CLDMV/polyfillme/blob/badges/coverage.json
 [codefactor]: https://img.shields.io/codefactor/grade/github/CLDMV/polyfillme?style=for-the-badge&logo=codefactor&logoColor=white&labelColor=F44A6A
 [codefactor_url]: https://www.codefactor.io/repository/github/cldmv/polyfillme
 [openssf scorecard]: https://img.shields.io/ossf-scorecard/github.com/CLDMV/polyfillme?style=for-the-badge&label=OpenSSF%20Scorecard
 [ossf_scorecard_url]: https://scorecard.dev/viewer/?uri=github.com/CLDMV/polyfillme
-[npms.io score]: https://img.shields.io/npms-io/final-score/polyfillme?style=for-the-badge&logo=npms&logoColor=white&labelColor=0B5D57
-[npms_url]: https://npms.io/search?q=polyfillme
-[npm unpacked size]: https://img.shields.io/npm/unpacked-size/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
-[npm_size_url]: https://www.npmjs.com/package/polyfillme
+[npms.io score]: https://img.shields.io/npms-io/final-score/@cldmv/polyfillme?style=for-the-badge&logo=npms&logoColor=white&labelColor=0B5D57
+[npms_url]: https://npms.io/search?q=%40cldmv%2Fpolyfillme
+[npm unpacked size]: https://img.shields.io/npm/unpacked-size/@cldmv/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
+[npm_size_url]: https://www.npmjs.com/package/@cldmv/polyfillme
 [repo size]: https://img.shields.io/github/repo-size/CLDMV/polyfillme?style=for-the-badge&logo=github&logoColor=white&labelColor=181717
 [repo_size_url]: https://github.com/CLDMV/polyfillme
 [github license]: https://img.shields.io/github/license/CLDMV/polyfillme.svg?style=for-the-badge&logo=github&logoColor=white&labelColor=181717
 [github_license_url]: https://github.com/CLDMV/polyfillme/blob/HEAD/LICENSE
-[npm license]: https://img.shields.io/npm/l/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
-[npm_license_url]: https://www.npmjs.com/package/polyfillme
+[npm license]: https://img.shields.io/npm/l/@cldmv/polyfillme.svg?style=for-the-badge&logo=npm&logoColor=white&labelColor=CB3837
+[npm_license_url]: https://www.npmjs.com/package/@cldmv/polyfillme
 [contributors]: https://img.shields.io/github/contributors/CLDMV/polyfillme.svg?style=for-the-badge&logo=github&logoColor=white&labelColor=181717
 [contributors_url]: https://github.com/CLDMV/polyfillme/graphs/contributors
 [sponsor shinrai]: https://img.shields.io/github/sponsors/shinrai?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=EA4AAA&label=Sponsor
