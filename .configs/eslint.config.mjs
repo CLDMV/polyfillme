@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
+ *	@Project: @cldmv/polyfillme
  *	@Filename: .configs/eslint.config.mjs
  *	@Date: 2026-08-09T23:29:04-07:00 (1786343344)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:31-08:00 (1796445331)
+ *	@Last modified time: 2026-12-19T18:17:56-08:00 (1797733076)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
