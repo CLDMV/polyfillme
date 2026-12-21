@@ -14,17 +14,17 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ## ✨ What's New
 
-### Latest: v1.0.13 (December 2026)
+### Latest: v1.0.14 (December 2026)
 
-- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.2, which passes a `--config` through to the coverage merge ([#114](https://github.com/CLDMV/polyfillme/pull/114)). Dev dependency only; no runtime code changed.
-- [View full v1.0.13 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.13.md)
+- **Dev tooling only** — `@cldmv/fix-headers` 2.8.0, `@cldmv/configs` 1.8.0 and `@cldmv/vitest-runner` 2.2.4 ([#117](https://github.com/CLDMV/polyfillme/pull/117), [#119](https://github.com/CLDMV/polyfillme/pull/119), [#120](https://github.com/CLDMV/polyfillme/pull/120), [#121](https://github.com/CLDMV/polyfillme/pull/121)). The shipped `cli.js` and `src/` files differ from v1.0.13 only in their header comments.
+- [View full v1.0.14 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.14.md)
 
 ### Recent Releases
 
+- **v1.0.13** (December 2026) — `@cldmv/vitest-runner` 2.2.2 (dev dependency only); no runtime change ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.13.md))
 - **v1.0.12** (December 2026) — `@cldmv/vitest-runner` 2.2.1 and `@cldmv/configs` 1.7.1 (dev dependencies only); no runtime change ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.12.md))
 - **v1.0.11** (December 2026) — first npm publish: adds the `repository`, `bugs`, `homepage`, `author`, `contributors` and `funding` metadata so the provenance check passes; code unchanged from v1.0.10 (#106) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.11.md))
 - **v1.0.10** (December 2026) — package renamed to `@cldmv/polyfillme`, the CLI works (`yargs` dependency and `polyfillme` bin), `files` list, Node.js floor declared; detection and polyfill code unchanged; the npm publish did not complete, see v1.0.11 (#89, #97, #102) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.10.md))
-- **v1.0.9** (October 2026) — security update to a dev-only dependency (`brace-expansion`), dev dependency updates; no runtime change (#64, #65, #66, #68, #70) ([Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.9.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/polyfillme/tree/master/docs/changelog/) folder.**
 
