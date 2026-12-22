@@ -16,7 +16,7 @@ Feature availability comes from MDN browser-compat data bundled with the package
 
 ### Latest: v1.0.14 (December 2026)
 
-- **Dev tooling only** — `@cldmv/fix-headers` 2.8.0, `@cldmv/configs` 1.8.0 and `@cldmv/vitest-runner` 2.2.4 ([#117](https://github.com/CLDMV/polyfillme/pull/117), [#119](https://github.com/CLDMV/polyfillme/pull/119), [#120](https://github.com/CLDMV/polyfillme/pull/120), [#121](https://github.com/CLDMV/polyfillme/pull/121)). The shipped `cli.js` and `src/` files differ from v1.0.13 only in their header comments.
+- **Dev tooling only** — `@cldmv/fix-headers` 2.9.0, `@cldmv/configs` 1.8.1 and `@cldmv/vitest-runner` 2.2.4 ([#117](https://github.com/CLDMV/polyfillme/pull/117), [#119](https://github.com/CLDMV/polyfillme/pull/119), [#120](https://github.com/CLDMV/polyfillme/pull/120), [#121](https://github.com/CLDMV/polyfillme/pull/121), [#123](https://github.com/CLDMV/polyfillme/pull/123)). The shipped `cli.js` and `src/` files differ from v1.0.13 only in their header comments.
 - [View full v1.0.14 Changelog](https://github.com/CLDMV/polyfillme/blob/master/docs/changelog/v1/v1.0.14.md)
 
 ### Recent Releases
