@@ -1,13 +1,13 @@
 /**
  *
- *	@Project: polyfillme
+ *	@Project: @cldmv/polyfillme
  *	@Filename: example.js
  *	@Date: 2025-07-19T20:03:08-07:00 (1752980588)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-12-04T20:35:32-08:00 (1796445332)
+ *	@Last modified time: 2026-12-19T18:18:05-08:00 (1797733085)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
